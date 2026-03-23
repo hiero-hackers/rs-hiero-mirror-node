@@ -43,19 +43,28 @@ pub struct ConsensusCustomFees {
     pub fixed_fees: Option<Vec<FixedFee>>,
 }
 
+/// Transaction ID within a chunk info object.
+#[derive(Debug, Clone, Deserialize)]
+pub struct ChunkTransactionId {
+    /// Payer account ID.
+    pub account_id: Option<String>,
+    /// Transaction nonce.
+    pub nonce: Option<i32>,
+    /// Whether the transaction was scheduled.
+    pub scheduled: Option<bool>,
+    /// Valid start timestamp.
+    pub transaction_valid_start: Option<String>,
+}
+
 /// Chunk info for multi-part topic messages.
 #[derive(Debug, Clone, Deserialize)]
 pub struct ChunkInfo {
     /// Transaction ID of the first chunk.
-    pub initial_transaction_id: Option<String>,
+    pub initial_transaction_id: Option<ChunkTransactionId>,
     /// Chunk number (1-based).
     pub number: Option<i32>,
     /// Total number of chunks.
     pub total: Option<i32>,
-    /// Transaction nonce.
-    pub nonce: Option<i32>,
-    /// Whether the message was scheduled.
-    pub scheduled: Option<bool>,
 }
 
 /// A single message submitted to a topic.
