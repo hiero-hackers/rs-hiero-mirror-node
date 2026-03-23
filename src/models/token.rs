@@ -19,16 +19,16 @@ pub struct TokenInfo {
     pub symbol: Option<String>,
     /// Memo attached to the token.
     pub memo: Option<String>,
-    /// Number of decimal places.
-    pub decimals: Option<i64>,
+    /// Number of decimal places (string from `/tokens/{id}`, integer elsewhere).
+    pub decimals: Option<serde_json::Value>,
     /// Base64-encoded token metadata.
     pub metadata: Option<String>,
     /// Consensus timestamp when the token was created.
     pub created_timestamp: Option<String>,
     /// Consensus timestamp of the last modification.
     pub modified_timestamp: Option<String>,
-    /// Expiry timestamp.
-    pub expiry_timestamp: Option<String>,
+    /// Expiry timestamp (may be a string or integer depending on the token).
+    pub expiry_timestamp: Option<serde_json::Value>,
     /// `"INFINITE"` or `"FINITE"`.
     pub supply_type: Option<String>,
     /// Initial supply as a decimal string.
